@@ -3,16 +3,21 @@ import tkinter as tk
 def calculate():
     try:
         price_value = float(price.get().replace(".", ""))
-        discountValue = float(discount.get().replace("%", ""))
+        discount_value = float(discount.get().replace("%", ""))
+        quantity_value = int(quantity.get())
 
-        if price_value < 0 or discountValue < 0:
-            label_output.config(text="Price or Discount cannot be lower than 0!")
+        if price_value < 0 or discount_value < 0 or quantity_value < 0:
+            label_output.config(text="Price, Discount, or Quantity cannot be lower than 0!")
             return
-        elif discountValue > 100:
+        elif discount_value > 100:
             label_output.config(text="Discount cannot be more than 100%!")
             return
+        elif quantity_value == 0:
+            label_output.config(text="Quantity cannot be 0!")
+            return
         else:
-            final_price = price_value - (price_value * discountValue / 100)
+            subtotal = price_value * quantity_value
+            final_price = subtotal - (subtotal * discount_value / 100)
         
         formatted_price = f"{final_price:,.0f}".replace(",", ".")
         label_output.config(text=f"Final Price: Rp. {formatted_price}")
@@ -43,6 +48,13 @@ label1.pack(pady=5)
 price = tk.Entry(frame, width=30)
 price.pack(pady=5)
 price.bind("<KeyRelease>", formatted_price)
+
+# Quantity
+label3 = tk.Label(frame, text="Quantity:")
+label3.pack(pady=5)
+
+quantity = tk.Entry(frame, width=30)
+quantity.pack(pady=5)
 
 # Discount
 label2 = tk.Label(frame, text="Discount (%):")
